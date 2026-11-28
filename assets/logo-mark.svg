@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 66 848 848" width="2048" height="2048" fill="none">
+  <!-- Levelwise mark. Geometry from scripts/generate_icons.py (1024 px space).
+       Colors from TaskCategory.hex. Crop matches LaunchMark proportions. -->
+  <rect x="144" y="580" width="112" height="220" rx="56.0" ry="56.0" fill="#22C55E"/>
+  <rect x="300" y="480" width="112" height="320" rx="56.0" ry="56.0" fill="#2DD4BF"/>
+  <rect x="456" y="380" width="112" height="420" rx="56.0" ry="56.0" fill="#A855F7"/>
+  <rect x="612" y="280" width="112" height="520" rx="56.0" ry="56.0" fill="#F97316"/>
+  <rect x="768" y="180" width="112" height="620" rx="56.0" ry="56.0" fill="#EAB308"/>
+</svg>
