@@ -261,17 +261,23 @@ body.nav-open .nav-toggle-bars::after { top: 0; transform: rotate(-45deg); }
 
 /* Hero */
 .hero {
-  padding: 36px 0 28px;
-  display: grid;
-  gap: 32px;
-  align-items: center;
+  padding: 48px 0 40px;
 }
+/* Phone preview is desktop-only; hidden on narrow widths (~800px and below). */
+.hero-visual { display: none; }
 @media (min-width: 880px) {
   .hero {
+    display: grid;
     grid-template-columns: 1.05fr 0.95fr;
-    padding: 64px 0 48px;
+    padding: 64px 0 56px;
     gap: 48px;
+    align-items: center;
   }
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+  }
+  .hero-device { --sw: 300px; }
 }
 
 .eyebrow {
@@ -308,10 +314,11 @@ h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.15; margin: 0; }
   letter-spacing: -0.03em;
 }
 .lead {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   font-size: 1.0625rem;
   color: var(--muted);
-  max-width: 38rem;
+  max-width: 36rem;
+  line-height: 1.55;
 }
 
 .cta-row {
@@ -319,7 +326,7 @@ h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.15; margin: 0; }
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 .store-badges {
   display: flex;
@@ -363,17 +370,12 @@ h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.15; margin: 0; }
 .play-coming-soon[hidden] { display: none; }
 .footer-badges { margin-top: 16px; }
 
-.hero-visual { display: flex; justify-content: center; }
-
 /* Official-proportion iPhone frame (matches App Store marketing chrome). */
 .device {
   --sw: min(268px, 70vw);
   --bz: calc(var(--sw) * 0.028);
   --sr: calc(var(--sw) * 0.135);
   flex: none;
-}
-@media (min-width: 880px) {
-  .hero-device { --sw: 300px; }
 }
 .device-shell {
   width: calc(var(--sw) + 2 * var(--bz));
