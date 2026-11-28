@@ -5,7 +5,7 @@ Marketing, privacy, terms, and support pages for [Levelwise: Goals & Habits XP](
 Live (GitHub Pages):
 
 - https://jprints3d.github.io/levelwise-site/
-- Custom domain: https://levelwiseapp.com
+- Custom domain (after DNS): https://levelwiseapp.com
 
 The iOS app points at `privacy.html` and `support.html` (`Config.privacyPolicyURL` and `Config.supportURL`). Those root paths are kept so existing links keep working. Content on these pages can change without an app update.
 

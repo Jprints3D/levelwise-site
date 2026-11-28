@@ -95,23 +95,50 @@
     if (next) next.addEventListener("click", function () { step(1); });
   });
 
-  /* Official Play badge: waitlist until PLAY_LISTING_URL is set */
-  function waitlistRoot(fromEl) {
-    var inFooter = fromEl && fromEl.closest && fromEl.closest("footer");
-    if (inFooter) {
-      var footerForm = qs("footer form.waitlist") || qs("footer #notify");
-      if (footerForm) return footerForm;
-    }
-    return document.getElementById("notify") || qs("form.waitlist");
+  /* Platform chips: Android / iPhone, one or both */
+  function setChips(form, androidOn, iosOn) {
+    if (!form) return;
+    qsa("[data-chip]", form).forEach(function (chip) {
+      var key = chip.getAttribute("data-chip");
+      var on = key === "android" ? androidOn : key === "ios" ? iosOn : chip.getAttribute("aria-pressed") === "true";
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
 
-  function openWaitlist(fromEl) {
-    var dest = waitlistRoot(fromEl);
+  function platformFromChips(form) {
+    var android = false, ios = false;
+    qsa("[data-chip]", form).forEach(function (chip) {
+      if (chip.getAttribute("aria-pressed") !== "true") return;
+      if (chip.getAttribute("data-chip") === "android") android = true;
+      if (chip.getAttribute("data-chip") === "ios") ios = true;
+    });
+    if (android && ios) return "both";
+    if (android) return "android";
+    if (ios) return "ios";
+    return "";
+  }
+
+  qsa("form.waitlist").forEach(function (form) {
+    qsa("[data-chip]", form).forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var turningOff = chip.getAttribute("aria-pressed") === "true";
+        if (turningOff && platformFromChips(form) !== "both") return; // keep at least one
+        chip.setAttribute("aria-pressed", turningOff ? "false" : "true");
+      });
+    });
+  });
+
+  /* Official Play badge: waitlist until PLAY_LISTING_URL is set */
+  function waitlistRoot() {
+    return document.getElementById("notify") || qs("footer form.waitlist") || qs("form.waitlist");
+  }
+
+  function openWaitlist() {
+    var dest = waitlistRoot();
     if (!dest) return;
+    var form = dest.matches && dest.matches("form") ? dest : qs("form.waitlist", dest) || dest.querySelector("form") || dest;
+    setChips(form, true, false);
     dest.scrollIntoView({ behavior: "smooth", block: "center" });
-    var form = dest.matches && dest.matches("form") ? dest : qs("form.waitlist", dest) || dest.closest("form") || dest;
-    var platform = qs('select[name="platform"]', form);
-    if (platform) platform.value = "android";
     var email = qs('input[name="email"]', form);
     if (email) {
       window.setTimeout(function () { email.focus(); }, 350);
@@ -167,13 +194,12 @@
       var hp = qs("input.hp", form);
       if (hp && hp.value) {
         form.classList.add("is-success");
-        setStatus(form, "ok", "You’re on the list. We’ll email you when there’s news.");
+        setStatus(form, "ok", "You’re on the list.");
         return;
       }
       var emailInput = qs('input[name="email"]', form);
-      var platformInput = qs('select[name="platform"]', form);
       var email = (emailInput && emailInput.value || "").trim();
-      var platform = (platformInput && platformInput.value) || "both";
+      var platform = platformFromChips(form) || "both";
       if (!/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/.test(email)) {
         setStatus(form, "err", "Please enter a valid email address.");
         if (emailInput) emailInput.focus();
@@ -199,7 +225,7 @@
       }).then(function (res) {
         if (res.status === 201 || res.status === 409) {
           form.classList.add("is-success");
-          setStatus(form, "ok", "You’re on the list. We’ll email you when there’s news.");
+          setStatus(form, "ok", "You’re on the list.");
           return;
         }
         setStatus(form, "err", "Something went wrong. Please try again, or email LevelwiseSupport@gmail.com.");

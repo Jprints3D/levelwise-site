@@ -97,7 +97,26 @@
     </div>
   </main>
   <footer class="site-footer">
-    <div class="wrap footer-grid">
+    <div class="wrap">
+    <form id="notify" class="waitlist waitlist-card" data-source="footer" novalidate>
+      <h2 class="waitlist-title">Get notified</h2>
+      <p class="waitlist-lead">Android launch &amp; new features. No spam.</p>
+      <p class="waitlist-done" role="status">You’re on the list.</p>
+      <div class="waitlist-chips" role="group" aria-label="What to be notified about">
+        <button type="button" class="chip" data-chip="android" aria-pressed="true">Android</button>
+        <button type="button" class="chip" data-chip="ios" aria-pressed="true">iPhone</button>
+      </div>
+      <div class="waitlist-row">
+        <label class="visually-hidden" for="email-notify">Email</label>
+        <input class="grow" id="email-notify" type="email" name="email" autocomplete="email" required placeholder="you@email.com">
+        <label class="hp">Company <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off"></label>
+        <button type="submit">Notify me</button>
+      </div>
+      <p class="consent"><a href="../privacy/">Privacy</a></p>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+    </div>
+    <div class="wrap footer-bar">
       <div>
         <div class="bars" aria-hidden="true"><span class="c-micro"></span><span class="c-daily"></span><span class="c-weekly"></span><span class="c-project"></span><span class="c-life"></span></div>
         <p>© 2026 Levelwise</p>
@@ -122,24 +141,6 @@
           <a href="../terms/">Terms</a>
         </nav>
       </div>
-    <form id="notify" class="waitlist waitlist-footer" data-source="footer" novalidate>
-      <p class="waitlist-title">Get Android and app updates</p>
-      <div class="waitlist-row">
-        <label class="visually-hidden" for="email-footer">Email</label>
-        <input class="grow" id="email-footer" type="email" name="email" autocomplete="email" required placeholder="you@email.com">
-        <label class="hp">Company <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off"></label>
-        <label class="visually-hidden" for="platform-footer">What to email you about</label>
-        <select id="platform-footer" name="platform">
-          <option value="android">Android launch</option>
-          <option value="ios">iOS updates</option>
-          <option value="both" selected>Android and iOS</option>
-        </select>
-        <button type="submit">Notify me</button>
-      </div>
-      <p class="consent">We’ll only email you about Levelwise updates and the Android release. You can ask to be removed anytime. See the <a href="../privacy/">Privacy Policy</a>.</p>
-      <p class="form-status" role="status" aria-live="polite"></p>
-    </form>
-
     </div>
   </footer>
   </body>
