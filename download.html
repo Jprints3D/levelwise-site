@@ -48,6 +48,7 @@
       <a href="./">Home</a>
       <a href="./#features">Features</a>
       <a href="download/" aria-current="page">Download</a>
+      <a href="whats-new/">What's new</a>
       <a href="./#notify">Updates</a>
       <a href="support/">Support</a>
       <a href="privacy/">Privacy</a>
@@ -64,6 +65,7 @@
       <a href="./">Home</a>
       <a href="./#features">Features</a>
       <a href="download/" aria-current="page">Download</a>
+      <a href="whats-new/">What's new</a>
       <a href="./#notify">Updates</a>
       <a href="support/">Support</a>
       <a href="privacy/">Privacy</a>
@@ -73,12 +75,17 @@
   <main id="content" class="page wrap" style="text-align:center">
     <img src="assets/app-icon-256.png" width="96" height="96" alt="" style="margin:0 auto 20px;border-radius:22.37%">
     <h1>Download Levelwise</h1>
-    <p class="lead" style="margin:16px auto 0;max-width:32rem">Levelwise is on the App Store today. An Android app is coming soon and will use the same account.</p>
+    <p class="lead" style="margin:16px auto 0;max-width:32rem">Levelwise is on the App Store today. An Android app is coming soon and will use the same account. Tap the Google Play badge to join the waitlist.</p>
     <div class="cta-row" style="justify-content:center">
-      <a class="app-store-badge" href="https://apps.apple.com/app/levelwise-goals-habits-xp/id6834572106">
-        <img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="160" height="53" decoding="async">
-      </a>
-      <span class="android-soon"><strong>Android</strong> coming soon</span>
+              <div class="store-badges">
+          <a class="store-badge app-store-badge" href="https://apps.apple.com/app/levelwise-goals-habits-xp/id6834572106">
+            <img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="160" height="53" decoding="async">
+          </a>
+          <a class="store-badge play-badge" href="#notify" data-play-badge aria-label="Get it on Google Play, coming soon. Join the Android waitlist.">
+            <img src="assets/get-it-on-google-play.png" alt="Get it on Google Play" width="646" height="250" decoding="async">
+            <span class="play-coming-soon">Coming soon</span>
+          </a>
+        </div>
     </div>
   </main>
   <footer class="site-footer">
@@ -86,16 +93,28 @@
       <div>
         <div class="bars" aria-hidden="true"><span class="c-micro"></span><span class="c-daily"></span><span class="c-weekly"></span><span class="c-project"></span><span class="c-life"></span></div>
         <p>© 2026 Levelwise</p>
+        <div class="footer-badges">
+        <div class="store-badges">
+          <a class="store-badge app-store-badge" href="https://apps.apple.com/app/levelwise-goals-habits-xp/id6834572106">
+            <img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="160" height="53" decoding="async">
+          </a>
+          <a class="store-badge play-badge" href="#notify" data-play-badge aria-label="Get it on Google Play, coming soon. Join the Android waitlist.">
+            <img src="assets/get-it-on-google-play.png" alt="Get it on Google Play" width="646" height="250" decoding="async">
+            <span class="play-coming-soon">Coming soon</span>
+          </a>
+        </div>
+        </div>
         <nav class="footer-links" aria-label="Footer">
           <a href="https://apps.apple.com/app/levelwise-goals-habits-xp/id6834572106">App Store</a>
           <a href="download/">Download</a>
+          <a href="whats-new/">What's new</a>
           <a href="./#notify">Updates</a>
           <a href="support/">Support</a>
           <a href="privacy/">Privacy</a>
           <a href="terms/">Terms</a>
         </nav>
       </div>
-    <form class="waitlist waitlist-footer" data-source="footer" novalidate>
+    <form id="notify" class="waitlist waitlist-footer" data-source="footer" novalidate>
       <p class="waitlist-title">Get Android and app updates</p>
       <div class="waitlist-row">
         <label class="visually-hidden" for="email-footer">Email</label>

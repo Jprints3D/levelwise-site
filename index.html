@@ -52,6 +52,7 @@
       <a href="./" aria-current="page">Home</a>
       <a href="#features">Features</a>
       <a href="download/">Download</a>
+      <a href="whats-new/">What's new</a>
       <a href="#notify">Updates</a>
       <a href="support/">Support</a>
       <a href="privacy/">Privacy</a>
@@ -68,6 +69,7 @@
       <a href="./" aria-current="page">Home</a>
       <a href="#features">Features</a>
       <a href="download/">Download</a>
+      <a href="whats-new/">What's new</a>
       <a href="#notify">Updates</a>
       <a href="support/">Support</a>
       <a href="privacy/">Privacy</a>
@@ -82,10 +84,15 @@
         <p class="tagline">Level up your whole life.</p>
         <p class="lead">Levelwise turns your habits and to-dos into a game you actually want to play. Every task earns XP, every day builds your streak, and every level unlocks something new.</p>
         <div class="cta-row">
-          <a class="app-store-badge" href="https://apps.apple.com/app/levelwise-goals-habits-xp/id6834572106">
+                  <div class="store-badges">
+          <a class="store-badge app-store-badge" href="https://apps.apple.com/app/levelwise-goals-habits-xp/id6834572106">
             <img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="160" height="53" decoding="async">
           </a>
-          <span class="android-soon"><strong>Android</strong> coming soon</span>
+          <a class="store-badge play-badge" href="#notify" data-play-badge aria-label="Get it on Google Play, coming soon. Join the Android waitlist.">
+            <img src="assets/get-it-on-google-play.png" alt="Get it on Google Play" width="646" height="250" decoding="async">
+            <span class="play-coming-soon">Coming soon</span>
+          </a>
+        </div>
         </div>
         <div id="notify">
     <form class="waitlist" data-source="hero" novalidate>
@@ -110,7 +117,11 @@
       </div>
       <div class="hero-visual">
         <div class="hero-shot">
-          <img src="assets/screens/01-today.jpg" width="720" height="1565" alt="Levelwise Today screen in an iPhone frame: every task earns XP">
+          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/demo-poster.jpg" width="540" height="1172" aria-label="A short silent tour of official Levelwise App Store screenshots">
+            <source src="assets/demo.webm" type="video/webm">
+            <source src="assets/demo.mp4" type="video/mp4">
+          </video>
+          <img class="hero-fallback" src="assets/screens/01-today.jpg" width="720" height="1565" alt="Levelwise Today screen in an iPhone frame: every task earns XP">
         </div>
       </div>
     </section>
@@ -227,15 +238,86 @@
         <p class="note" style="margin-top:22px;color:var(--muted);font-size:0.975rem">Levelwise Pro adds Project and Life goal categories, Pro themes, progress bars and animations, and matching app icons. Monthly or lifetime. The Android app will use the same account.</p>
       </div>
     </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="faq-title">Questions</h2>
+          <p>Short answers from the app, the Privacy Policy, and Support.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What is Levelwise?</summary>
+            <div class="faq-body">
+              <p>Levelwise is a habits and goals app for iPhone, iPad, and Apple Watch. Every task earns XP in its own category, you build streaks, and you level up. The idea is simple: level up your whole life.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What does it cost? What is Pro?</summary>
+            <div class="faq-body">
+              <p>Levelwise is free to download. Levelwise Pro is $1.99 per month or $12.99 lifetime. Pro adds Project and Life goal categories, Pro themes, progress bars and animations, and matching app icons. Themes such as Sakura, Starfall, and Warp, and the Arcade Chomp bar, can also be bought on their own. Cream is included with Pro; it is not a separate paid item.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I restore purchases?</summary>
+            <div class="faq-body">
+              <p>Restore purchases while signed in. Restore uses the App Store account on the device.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I delete my account?</summary>
+            <div class="faq-body">
+              <p>Email <a href="mailto:LevelwiseSupport@gmail.com">LevelwiseSupport@gmail.com</a>. Ask for deletion of your Levelwise account and server-side data, and include the email you sign in with. If you also joined the website email list, say so and we’ll remove that too.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Is there an Android app?</summary>
+            <div class="faq-body">
+              <p>An Android app is coming soon and will use the same account. Use the Google Play badge or the form on this page to join the email list and get a note when it ships.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What data do you collect?</summary>
+            <div class="faq-body">
+              <p>Email for sign-in, the tasks and progress you save, and purchase identifiers needed to restore Levelwise Pro or paid cosmetics. Calendar access stays on the device except for events you choose to import as tasks. There is no tracking and no ads. If you join the website email list, we store the address you enter so we can send the updates you asked for — that’s separate from a Levelwise app account. See the <a href="privacy/">Privacy Policy</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>I used to have “XP Tracker.” Where did it go?</summary>
+            <div class="faq-body">
+              <p>Levelwise is the same app under a new name and a new App Store / Play identity. After you install Levelwise, sign in with the same email and password, then delete the old XP Tracker app if it is still on your Home Screen. Your tasks and progress live on the server, not in the old app. You’ll need to add the widgets again. If you used calendar sync, grant calendar access in Levelwise so it can rename the existing “XP Tracker” calendar to “Levelwise” without duplicating your blocks.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I get in touch?</summary>
+            <div class="faq-body">
+              <p>Email <a href="mailto:LevelwiseSupport@gmail.com">LevelwiseSupport@gmail.com</a>. Include your account email if the question is about your data or a deletion request.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
         <div class="bars" aria-hidden="true"><span class="c-micro"></span><span class="c-daily"></span><span class="c-weekly"></span><span class="c-project"></span><span class="c-life"></span></div>
         <p>© 2026 Levelwise</p>
+        <div class="footer-badges">
+        <div class="store-badges">
+          <a class="store-badge app-store-badge" href="https://apps.apple.com/app/levelwise-goals-habits-xp/id6834572106">
+            <img src="assets/download-on-the-app-store.svg" alt="Download on the App Store" width="160" height="53" decoding="async">
+          </a>
+          <a class="store-badge play-badge" href="#notify" data-play-badge aria-label="Get it on Google Play, coming soon. Join the Android waitlist.">
+            <img src="assets/get-it-on-google-play.png" alt="Get it on Google Play" width="646" height="250" decoding="async">
+            <span class="play-coming-soon">Coming soon</span>
+          </a>
+        </div>
+        </div>
         <nav class="footer-links" aria-label="Footer">
           <a href="https://apps.apple.com/app/levelwise-goals-habits-xp/id6834572106">App Store</a>
           <a href="download/">Download</a>
+          <a href="whats-new/">What's new</a>
           <a href="./#notify">Updates</a>
           <a href="support/">Support</a>
           <a href="privacy/">Privacy</a>

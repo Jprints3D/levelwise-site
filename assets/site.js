@@ -4,6 +4,11 @@
   var WAITLIST_URL = 'https://sjwlpdotpwetyflpeosa.supabase.co' + "/rest/v1/site_waitlist";
   var ANON_KEY = 'sb_publishable_sNXlslc-TjkeMltgjE4pQw_Fnm6aZNr';
 
+  /* Set this to the Google Play listing URL at launch, e.g.
+     "https://play.google.com/store/apps/details?id=com.jacob.levelwise"
+     Until then the official Play badge scrolls to the Android waitlist. */
+  var PLAY_LISTING_URL = "";
+
   function qs(sel, root) { return (root || document).querySelector(sel); }
   function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
@@ -90,6 +95,64 @@
     if (next) next.addEventListener("click", function () { step(1); });
   });
 
+  /* Official Play badge: waitlist until PLAY_LISTING_URL is set */
+  function waitlistRoot(fromEl) {
+    var inFooter = fromEl && fromEl.closest && fromEl.closest("footer");
+    if (inFooter) {
+      var footerForm = qs("footer form.waitlist") || qs("footer #notify");
+      if (footerForm) return footerForm;
+    }
+    return document.getElementById("notify") || qs("form.waitlist");
+  }
+
+  function openWaitlist(fromEl) {
+    var dest = waitlistRoot(fromEl);
+    if (!dest) return;
+    dest.scrollIntoView({ behavior: "smooth", block: "center" });
+    var form = dest.matches && dest.matches("form") ? dest : qs("form.waitlist", dest) || dest.closest("form") || dest;
+    var platform = qs('select[name="platform"]', form);
+    if (platform) platform.value = "android";
+    var email = qs('input[name="email"]', form);
+    if (email) {
+      window.setTimeout(function () { email.focus(); }, 350);
+    }
+  }
+
+  qsa("[data-play-badge]").forEach(function (el) {
+    var label = qs(".play-coming-soon", el);
+    if (PLAY_LISTING_URL) {
+      el.setAttribute("href", PLAY_LISTING_URL);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener");
+      el.setAttribute("aria-label", "Get it on Google Play");
+      if (label) label.hidden = true;
+      return;
+    }
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      openWaitlist(el);
+    });
+  });
+
+  /* Hero demo video: respect reduced motion */
+  qsa("video.hero-video").forEach(function (video) {
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function apply() {
+      if (motion.matches) {
+        video.pause();
+        video.removeAttribute("autoplay");
+        video.setAttribute("hidden", "");
+      } else {
+        video.removeAttribute("hidden");
+        var play = video.play();
+        if (play && play.catch) play.catch(function () {});
+      }
+    }
+    apply();
+    if (motion.addEventListener) motion.addEventListener("change", apply);
+    else if (motion.addListener) motion.addListener(apply);
+  });
+
   /* Waitlist */
   function setStatus(form, kind, text) {
     var el = qs(".form-status", form);
@@ -101,7 +164,7 @@
   qsa("form.waitlist").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var hp = qs(".hp", form);
+      var hp = qs("input.hp", form);
       if (hp && hp.value) {
         form.classList.add("is-success");
         setStatus(form, "ok", "You’re on the list. We’ll email you when there’s news.");
