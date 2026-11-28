@@ -25,6 +25,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="preload" as="image" href="assets/screens/ui/01-today.jpg">
   <script src="assets/site.js" defer></script>
     <script type="application/ld+json">
   {
@@ -96,74 +97,173 @@
         </div>
 </div>
       <div class="hero-visual">
-        <div class="hero-shot">
-          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/demo-poster.jpg" width="540" height="1172" aria-label="A short silent tour of official Levelwise App Store screenshots">
-            <source src="assets/demo.webm" type="video/webm">
-            <source src="assets/demo.mp4" type="video/mp4">
-          </video>
-          <img class="hero-fallback" src="assets/screens/01-today.jpg" width="720" height="1565" alt="Levelwise Today screen in an iPhone frame: every task earns XP">
+        <div class="device hero-device">
+          <div class="device-shell">
+            <div class="device-screen">
+              <img src="assets/screens/ui/01-today.jpg" width="804" height="1748" alt="Levelwise Today screen: every task earns XP" decoding="async">
+              <span class="device-island" aria-hidden="true"></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="showcase" aria-labelledby="shots-title">
+    <section class="story" id="see-the-app" aria-labelledby="shots-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="shots-title">See the app</h2>
-          <p>Official App Store screenshots, each in a different theme from the app.</p>
+          <p>Official App Store screenshots. Scroll to walk through them.</p>
         </div>
-        <div class="carousel-wrap" data-carousel>
-          <div class="carousel">
-        <figure>
-          <img src="assets/screens/01-today.jpg" alt="Levelwise App Store screenshot: Every task earns XP" width="720" height="1565" loading="eager" decoding="async">
-          <figcaption>Every task earns XP</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/02-how-often.jpg" alt="Levelwise App Store screenshot: Any goal, any rhythm" width="720" height="1565" loading="lazy" decoding="async">
-          <figcaption>Any goal, any rhythm</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/03-level-up.jpg" alt="Levelwise App Store screenshot: Level up in style" width="720" height="1565" loading="lazy" decoding="async">
-          <figcaption>Level up in style</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/04-quick-add.jpg" alt="Levelwise App Store screenshot: Add a task from anywhere" width="720" height="1565" loading="lazy" decoding="async">
-          <figcaption>Add a task from anywhere</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/05-starter-packs.jpg" alt="Levelwise App Store screenshot: Starter packs to begin" width="720" height="1565" loading="lazy" decoding="async">
-          <figcaption>Starter packs to begin</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/06-smart-reminders.jpg" alt="Levelwise App Store screenshot: Reminders that learn" width="720" height="1565" loading="lazy" decoding="async">
-          <figcaption>Reminders that learn</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/07-random-animation.jpg" alt="Levelwise App Store screenshot: Make it yours" width="720" height="1565" loading="lazy" decoding="async">
-          <figcaption>Make it yours</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/08-offline.jpg" alt="Levelwise App Store screenshot: Works offline" width="720" height="1565" loading="lazy" decoding="async">
-          <figcaption>Works offline</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/09-widgets.jpg" alt="Levelwise App Store screenshot: Your day, on the Home Screen" width="720" height="1565" loading="lazy" decoding="async">
-          <figcaption>Your day, on the Home Screen</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/10-health.jpg" alt="Levelwise App Store screenshot: Steps that check themselves in" width="720" height="1565" loading="lazy" decoding="async">
-          <figcaption>Steps that check themselves in</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/11-challenges.jpg" alt="Levelwise App Store screenshot: Play with friends" width="720" height="1565" loading="lazy" decoding="async">
-          <figcaption>Play with friends</figcaption>
-        </figure>
-          </div>
-          <div class="carousel-nav">
-            <button type="button" data-prev aria-label="Previous screenshot">‹</button>
-            <button type="button" data-next aria-label="Next screenshot">›</button>
+      </div>
+      <div class="story-pin" data-story>
+        <div class="story-sticky">
+          <div class="story-stage">
+            <div class="story-device-slot">
+            <div class="device story-device">
+              <div class="device-shell">
+                <div class="device-screen">
+                  <img data-story-shot="0" src="assets/screens/ui/01-today.jpg" width="804" height="1748" alt="" decoding="async" loading="eager">
+                  <img data-story-shot="1" src="assets/screens/ui/02-how-often.jpg" width="804" height="1748" alt="" decoding="async" loading="lazy">
+                  <img data-story-shot="2" src="assets/screens/ui/03-level-up.jpg" width="804" height="1748" alt="" decoding="async" loading="lazy">
+                  <img data-story-shot="3" src="assets/screens/ui/05-starter-packs.jpg" width="804" height="1748" alt="" decoding="async" loading="lazy">
+                  <img data-story-shot="4" src="assets/screens/ui/06-smart-reminders.jpg" width="804" height="1748" alt="" decoding="async" loading="lazy">
+                  <img data-story-shot="5" src="assets/screens/ui/08-offline.jpg" width="804" height="1748" alt="" decoding="async" loading="lazy">
+                  <span class="device-island" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="story-copy">
+              <div class="story-caption is-active" data-story-caption="0" style="--tone:#7AA2FF" aria-hidden="false">
+                <p class="story-kicker">01 / 06</p>
+                <h3>Every task <span>earns XP</span></h3>
+                <p>Bigger check buttons that fill with color</p>
+              </div>
+              <div class="story-caption" data-story-caption="1" style="--tone:#F472B6" aria-hidden="true">
+                <p class="story-kicker">02 / 06</p>
+                <h3>Any goal, <span>any rhythm</span></h3>
+                <p>Per day, week, month or year</p>
+              </div>
+              <div class="story-caption" data-story-caption="2" style="--tone:#FBBF24" aria-hidden="true">
+                <p class="story-kicker">03 / 06</p>
+                <h3>Level up <span>in style</span></h3>
+                <p>A full-screen moment as your flame evolves</p>
+              </div>
+              <div class="story-caption" data-story-caption="3" style="--tone:#86EFAC" aria-hidden="true">
+                <p class="story-kicker">04 / 06</p>
+                <h3>Start fast with <span>starter packs</span></h3>
+                <p>Proven habits, added in one tap</p>
+              </div>
+              <div class="story-caption" data-story-caption="4" style="--tone:#FB923C" aria-hidden="true">
+                <p class="story-kicker">05 / 06</p>
+                <h3>Reminders that <span>know your routine</span></h3>
+                <p>One nudge, right before you usually do it</p>
+              </div>
+              <div class="story-caption" data-story-caption="5" style="--tone:#4ADE80" aria-hidden="true">
+                <p class="story-kicker">06 / 06</p>
+                <h3>Never lose <span>a check-in</span></h3>
+                <p>Works offline, syncs when you’re back</p>
+              </div>
+            </div>
+            <div class="story-progress" aria-hidden="true">
+              <div class="story-progress-track"><span data-story-bar></span></div>
+              <div class="story-dots">
+                <button type="button" class="story-dot is-on" data-story-dot="0" aria-label="Every task earns XP" aria-current="true"></button>
+                <button type="button" class="story-dot" data-story-dot="1" aria-label="Any goal, any rhythm"></button>
+                <button type="button" class="story-dot" data-story-dot="2" aria-label="Level up in style"></button>
+                <button type="button" class="story-dot" data-story-dot="3" aria-label="Start fast with starter packs"></button>
+                <button type="button" class="story-dot" data-story-dot="4" aria-label="Reminders that know your routine"></button>
+                <button type="button" class="story-dot" data-story-dot="5" aria-label="Never lose a check-in"></button>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+      <div class="story-static wrap">
+          <figure class="story-still">
+            <div class="device">
+              <div class="device-shell">
+                <div class="device-screen">
+                  <img src="assets/screens/ui/01-today.jpg" width="804" height="1748" alt="Levelwise Today screen: every task earns XP" loading="lazy" decoding="async">
+                  <span class="device-island" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Every task earns XP</strong>
+              <span>Bigger check buttons that fill with color</span>
+            </figcaption>
+          </figure>
+          <figure class="story-still">
+            <div class="device">
+              <div class="device-shell">
+                <div class="device-screen">
+                  <img src="assets/screens/ui/02-how-often.jpg" width="804" height="1748" alt="Levelwise How often screen: any goal, any rhythm" loading="lazy" decoding="async">
+                  <span class="device-island" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Any goal, any rhythm</strong>
+              <span>Per day, week, month or year</span>
+            </figcaption>
+          </figure>
+          <figure class="story-still">
+            <div class="device">
+              <div class="device-shell">
+                <div class="device-screen">
+                  <img src="assets/screens/ui/03-level-up.jpg" width="804" height="1748" alt="Levelwise level-up screen: a full-screen moment as your flame evolves" loading="lazy" decoding="async">
+                  <span class="device-island" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Level up in style</strong>
+              <span>A full-screen moment as your flame evolves</span>
+            </figcaption>
+          </figure>
+          <figure class="story-still">
+            <div class="device">
+              <div class="device-shell">
+                <div class="device-screen">
+                  <img src="assets/screens/ui/05-starter-packs.jpg" width="804" height="1748" alt="Levelwise starter packs screen: proven habits, added in one tap" loading="lazy" decoding="async">
+                  <span class="device-island" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Start fast with starter packs</strong>
+              <span>Proven habits, added in one tap</span>
+            </figcaption>
+          </figure>
+          <figure class="story-still">
+            <div class="device">
+              <div class="device-shell">
+                <div class="device-screen">
+                  <img src="assets/screens/ui/06-smart-reminders.jpg" width="804" height="1748" alt="Levelwise smart reminders screen: one nudge, right before you usually do it" loading="lazy" decoding="async">
+                  <span class="device-island" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Reminders that know your routine</strong>
+              <span>One nudge, right before you usually do it</span>
+            </figcaption>
+          </figure>
+          <figure class="story-still">
+            <div class="device">
+              <div class="device-shell">
+                <div class="device-screen">
+                  <img src="assets/screens/ui/08-offline.jpg" width="804" height="1748" alt="Levelwise offline screen: works offline, syncs when you’re back" loading="lazy" decoding="async">
+                  <span class="device-island" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              <strong>Never lose a check-in</strong>
+              <span>Works offline, syncs when you’re back</span>
+            </figcaption>
+          </figure>
       </div>
     </section>
 
