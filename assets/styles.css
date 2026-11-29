@@ -916,6 +916,13 @@ button.story-dot.is-on {
 }
 .release h2 { font-size: 1.35rem; font-weight: 800; }
 .release-meta { color: var(--faint); font-size: 0.875rem; font-weight: 600; }
+.release-subhead {
+  margin: 1.35rem 0 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
 .pill {
   display: inline-flex;
   align-items: center;
